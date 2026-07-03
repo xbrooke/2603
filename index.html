@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>2026款领克03 工程码</title>
+    <style>
+        /* ============================================
+           Apple Design Language
+           极简 · 克制 · 精致 · 层次
+           ============================================ */
+
+        :root {
+            --bg-primary: #fbfbfd;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f5f5f7;
+            --label-primary: #1d1d1f;
+            --label-secondary: #6e6e73;
+            --label-tertiary: #86868b;
+            --separator: rgba(0, 0, 0, 0.08);
+            --blue: #0071e3;
+            --blue-hover: #0077ed;
+            --green: #30d158;
+            --orange: #ff9500;
+            --red: #ff3b30;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.12);
+            --radius-sm: 12px;
+            --radius-md: 18px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #000000;
+                --bg-secondary: #1c1c1e;
+                --bg-tertiary: #2c2c2e;
+                --label-primary: #f5f5f7;
+                --label-secondary: #a1a1a6;
+                --label-tertiary: #6e6e73;
+                --separator: rgba(255, 255, 255, 0.08);
+                --blue: #2997ff;
+                --blue-hover: #4ca8ff;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        html, body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+                         "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+            background: var(--bg-primary);
+            color: var(--label-primary);
+            line-height: 1.5;
+            -webkit-text-size-adjust: 100%;
+            letter-spacing: -0.01em;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 980px;
+            padding: 60px 0 80px;
+        }
+
+        /* ============================================
+           顶部 Hero 区域
+           ============================================ */
+        .hero {
+            text-align: center;
+            padding: 40px 0 60px;
+        }
+
+        .hero-eyebrow {
+            font-size: 17px;
+            font-weight: 400;
+            color: var(--label-secondary);
+            margin-bottom: 12px;
+            letter-spacing: 0;
+        }
+
+        .hero-title {
+            font-size: clamp(32px, 6vw, 64px);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -0.04em;
+            color: var(--label-primary);
+            margin-bottom: 16px;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(19px, 2.5vw, 24px);
+            font-weight: 400;
+            color: var(--label-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.4;
+        }
+
+        /* ============================================
+           主工程码显示卡片
+           ============================================ */
+        .code-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--separator);
+        }
+
+        .code-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                rgba(0, 113, 227, 0.3) 50%,
+                transparent 100%);
+        }
+
+        .code-eyebrow {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--label-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 24px;
+        }
+
+        .code-display {
+            font-family: "SF Mono", "Menlo", "Consolas", "Courier New", monospace;
+            font-size: clamp(56px, 12vw, 96px);
+            font-weight: 600;
+            letter-spacing: -0.04em;
+            color: var(--label-primary);
+            line-height: 1;
+            margin: 20px 0;
+            font-variant-numeric: tabular-nums;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .code-display.updating {
+            transform: scale(0.96);
+            opacity: 0.6;
+        }
+
+        .code-meta {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 36px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            text-align: center;
+        }
+
+        .meta-value {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--label-primary);
+            font-variant-numeric: tabular-nums;
+            line-height: 1.2;
+        }
+
+        .meta-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--label-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-top: 4px;
+        }
+
+        /* 倒计时 */
+        .countdown {
+            margin-top: 40px;
+            padding-top: 32px;
+            border-top: 1px solid var(--separator);
+        }
+
+        .countdown-label {
+            font-size: 13px;
+            color: var(--label-tertiary);
+            margin-bottom: 12px;
+        }
+
+        .countdown-display {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 4px;
+            font-family: "SF Mono", "Menlo", monospace;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .countdown-num {
+            font-size: 32px;
+            font-weight: 500;
+            color: var(--blue);
+            min-width: 36px;
+            text-align: center;
+        }
+
+        .countdown-sep {
+            font-size: 32px;
+            font-weight: 500;
+            color: var(--label-tertiary);
+            animation: blink 1s steps(2) infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0.3; }
+        }
+
+        .countdown-unit {
+            font-size: 14px;
+            color: var(--label-tertiary);
+            margin: 0 12px 0 4px;
+            font-weight: 500;
+        }
+
+        /* ============================================
+           复制按钮 - Apple 风格
+           ============================================ */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            background: var(--blue);
+            color: #fff;
+            border: none;
+            border-radius: 980px;
+            font-size: 17px;
+            font-weight: 400;
+            font-family: inherit;
+            cursor: pointer;
+            margin-top: 32px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: -0.01em;
+        }
+
+        .btn-primary:hover {
+            background: var(--blue-hover);
+            transform: scale(1.02);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+            opacity: 0.9;
+        }
+
+        .btn-primary.copied {
+            background: var(--green);
+        }
+
+        .btn-primary svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* ============================================
+           内容栅格
+           ============================================ */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 20px 0 40px;
+            }
+            .hero {
+                padding: 20px 0 40px;
+            }
+            .code-card {
+                padding: 40px 24px;
+                border-radius: var(--radius-lg);
+            }
+            .code-meta {
+                gap: 24px;
+            }
+        }
+
+        /* ============================================
+           卡片 - Apple 风格
+           ============================================ */
+        .card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            border: 1px solid var(--separator);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                        box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--label-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 28px;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: var(--label-primary);
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 17px;
+            color: var(--label-secondary);
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        /* ============================================
+           公式
+           ============================================ */
+        .formula {
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            font-family: "SF Mono", "Menlo", "Consolas", monospace;
+            font-size: 18px;
+            line-height: 1.6;
+            color: var(--label-primary);
+            margin: 16px 0;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .formula .prefix {
+            color: var(--blue);
+            font-weight: 600;
+        }
+
+        .formula .part {
+            color: var(--label-primary);
+            font-weight: 500;
+        }
+
+        .formula .op {
+            color: var(--label-tertiary);
+            margin: 0 4px;
+        }
+
+        /* ============================================
+           示例列表
+           ============================================ */
+        .example-list {
+            list-style: none;
+        }
+
+        .example-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--separator);
+            transition: padding 0.2s;
+        }
+
+        .example-item:last-child {
+            border-bottom: none;
+        }
+
+        .example-item:hover {
+            padding-left: 8px;
+        }
+
+        .example-time {
+            font-size: 17px;
+            color: var(--label-secondary);
+            font-weight: 400;
+        }
+
+        .example-code {
+            font-family: "SF Mono", "Menlo", monospace;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--blue);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* ============================================
+           步骤列表
+           ============================================ */
+        .steps {
+            list-style: none;
+            counter-reset: step;
+        }
+
+        .step-item {
+            counter-increment: step;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--separator);
+        }
+
+        .step-item:last-child {
+            border-bottom: none;
+        }
+
+        .step-num {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--bg-tertiary);
+            color: var(--label-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .step-content {
+            flex: 1;
+            padding-top: 6px;
+        }
+
+        .step-title {
+            font-size: 17px;
+            font-weight: 500;
+            color: var(--label-primary);
+            line-height: 1.4;
+        }
+
+        .step-desc {
+            font-size: 15px;
+            color: var(--label-secondary);
+            margin-top: 4px;
+        }
+
+        /* ============================================
+           提示横幅
+           ============================================ */
+        .notice {
+            display: flex;
+            gap: 16px;
+            padding: 20px 24px;
+            background: rgba(255, 149, 0, 0.08);
+            border-radius: var(--radius-md);
+            margin-top: 24px;
+            align-items: flex-start;
+        }
+
+        .notice-icon {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            background: var(--orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .notice-text {
+            font-size: 15px;
+            color: var(--label-secondary);
+            line-height: 1.5;
+        }
+
+        .notice-text strong {
+            color: var(--label-primary);
+            font-weight: 600;
+        }
+
+        /* ============================================
+           全宽卡片
+           ============================================ */
+        .card-full {
+            grid-column: 1 / -1;
+        }
+
+        /* ============================================
+           页脚
+           ============================================ */
+        .footer {
+            text-align: center;
+            padding: 60px 20px 20px;
+            color: var(--label-tertiary);
+            font-size: 12px;
+            letter-spacing: 0.02em;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 12px;
+        }
+
+        .footer-link {
+            color: var(--label-tertiary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-link:hover {
+            color: var(--label-primary);
+        }
+
+        /* ============================================
+           状态点 - 脉冲动画
+           ============================================ */
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--label-tertiary);
+            margin-bottom: 20px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green);
+            position: relative;
+        }
+
+        .status-dot::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: var(--green);
+            opacity: 0.4;
+            animation: pulse-ring 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.6); opacity: 0.5; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Hero -->
+        <header class="hero">
+            <h1 class="hero-title">2026款领克03 工程码</h1>
+            <p class="hero-subtitle">实时计算动态拨号码，让你的设备进入隐藏工程模式。</p>
+        </header>
+
+        <!-- 主工程码卡片 -->
+        <section class="code-card">
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                <span>实时同步</span>
+            </div>
+
+            <p class="code-eyebrow">当前有效工程码</p>
+            <div class="code-display" id="currentCode">#*------</div>
+
+            <button class="btn-primary" id="copyBtn" onclick="copyCode()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="copyText">复制工程码</span>
+            </button>
+
+            <div class="code-meta">
+                <div class="meta-item">
+                    <div class="meta-value" id="monthDisplay">--</div>
+                    <div class="meta-label">月份</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-value" id="dateDisplay">--</div>
+                    <div class="meta-label">日期</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-value" id="hourDisplay">--</div>
+                    <div class="meta-label">12 时制</div>
+                </div>
+            </div>
+
+            <div class="countdown">
+                <p class="countdown-label">距离下次更新</p>
+                <div class="countdown-display">
+                    <span class="countdown-num" id="cdHours">00</span>
+                    <span class="countdown-unit">时</span>
+                    <span class="countdown-sep">:</span>
+                    <span class="countdown-num" id="cdMinutes">00</span>
+                    <span class="countdown-unit">分</span>
+                    <span class="countdown-sep">:</span>
+                    <span class="countdown-num" id="cdSeconds">00</span>
+                    <span class="countdown-unit">秒</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>Copyright © 2026 工程码生成器. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#" class="footer-link">使用条款</a>
+                <a href="#" class="footer-link">隐私政策</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // 工具函数
+        const pad = (n) => (n < 10 ? '0' + n : '' + n);
+
+        // 12小时制：0→12, 13→1
+        const to12Hour = (h24) => {
+            const h = h24 % 12;
+            return h === 0 ? 12 : h;
+        };
+
+        // 计算工程码
+        function calcCode(date) {
+            const month = date.getMonth() + 1;
+            const day = date.getDate();
+            const hour12 = to12Hour(date.getHours());
+            const monthPart = month + 5;
+            const dayPart = pad(day);
+            const hourPart = pad(hour12);
+            return '#*' + monthPart + dayPart + hourPart;
+        }
+
+        // 距离下一个整点的秒数
+        function secondsToNextHour() {
+            const now = new Date();
+            const nextHour = new Date(now);
+            nextHour.setHours(now.getHours() + 1, 0, 0, 0);
+            return Math.max(0, Math.floor((nextHour - now) / 1000));
+        }
+
+        // 倒计时
+        function updateCountdown() {
+            const total = secondsToNextHour();
+            const h = Math.floor(total / 3600);
+            const m = Math.floor((total % 3600) / 60);
+            const s = total % 60;
+            document.getElementById('cdHours').textContent = pad(h);
+            document.getElementById('cdMinutes').textContent = pad(m);
+            document.getElementById('cdSeconds').textContent = pad(s);
+        }
+
+        // 更新主显示
+        let lastCode = '';
+        function update() {
+            const now = new Date();
+            const code = calcCode(now);
+            const codeEl = document.getElementById('currentCode');
+
+            // 跨整点时优雅切换
+            if (code !== lastCode) {
+                if (lastCode !== '') {
+                    codeEl.classList.add('updating');
+                    setTimeout(() => {
+                        codeEl.textContent = code;
+                        lastCode = code;
+                        requestAnimationFrame(() => {
+                            codeEl.classList.remove('updating');
+                        });
+                    }, 200);
+                } else {
+                    codeEl.textContent = code;
+                    lastCode = code;
+                }
+            }
+
+            document.getElementById('monthDisplay').textContent = now.getMonth() + 1;
+            document.getElementById('dateDisplay').textContent = pad(now.getDate());
+            document.getElementById('hourDisplay').textContent = pad(to12Hour(now.getHours()));
+            updateCountdown();
+        }
+
+        // 复制
+        function copyCode() {
+            const code = document.getElementById('currentCode').textContent;
+            const btn = document.getElementById('copyBtn');
+            const text = document.getElementById('copyText');
+
+            const onSuccess = () => {
+                const orig = text.textContent;
+                text.textContent = '已复制';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    text.textContent = orig;
+                    btn.classList.remove('copied');
+                }, 1800);
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(code).then(onSuccess).catch(() => fallback());
+            } else {
+                fallback();
+            }
+
+            function fallback() {
+                const ta = document.createElement('textarea');
+                ta.value = code;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    onSuccess();
+                } catch (e) {
+                    alert('复制失败：' + code);
+                }
+                document.body.removeChild(ta);
+            }
+        }
+
+        // 启动
+        update();
+        setInterval(update, 1000);
+    </script>
+</body>
+</html>
