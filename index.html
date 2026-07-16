@@ -666,8 +666,8 @@
             const day = date.getDate();
             const hour12 = to12Hour(date.getHours());
             const monthPart = month + 5;
-            const dayPart = pad(day);
-            const hourPart = pad(hour12);
+            const dayPart = day;
+            const hourPart = hour12;
             return '#*' + monthPart + dayPart + hourPart;
         }
 
@@ -715,8 +715,8 @@
             }
 
             document.getElementById('monthDisplay').textContent = now.getMonth() + 1;
-            document.getElementById('dateDisplay').textContent = pad(now.getDate());
-            document.getElementById('hourDisplay').textContent = pad(to12Hour(now.getHours()));
+            document.getElementById('dateDisplay').textContent = now.getDate();
+            document.getElementById('hourDisplay').textContent = to12Hour(now.getHours());
             updateCountdown();
         }
 
